@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> — Hi, I'm [Deepika]</title>
+  <style>
+    :root{
+      --primary:#898df6;
+      --secondary:#95aaf7;
+      --text:#f9f3f5;
+      --card:#f9f3fa;
+      --muted:#fdf8ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,Segoe UI,Roboto,Arial;
+      background:rgb(156, 214, 220);
+      color:var(--text);
+      line-height:1.5;
+    }
+    header{
+      background:var(--secondary);
+      padding:18px 24px;
+      border-bottom:1px solid #d65f85;
+    }
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      max-width:1100px;margin:auto;
+    }
+    nav .logo{font-weight:700;font-size:20px;color:var(--primary);} 
+    nav ul{list-style:none;display:flex;gap:18px}
+    nav a{text-decoration:none;color:var(--text);font-weight:600;font-size:14px}
+
+    .container{max-width:1100px;margin:auto;padding:32px 20px}
+
+    .hero h1{
+      font-size:36px;font-weight:700;margin-bottom:10px;color:rgb(243, 53, 167);
+    }
+    .hero p{color:var(--muted);font-size:16px;margin-bottom:12px}
+
+    .card{
+      background:var(--secondary);
+      padding:20px;border-radius:12px;
+      border:1px solid #cbd1d9;
+    }
+
+    section{margin-top:40px}
+    h3{font-size:22px;font-weight:700;margin-bottom:12px;color:rgb(10, 9, 9);}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+    .btn{
+      background:var(--primary);
+      color:white;text-decoration:none;
+      padding:10px 16px;border-radius:8px;
+      font-weight:600;font-size:14px;display:inline-block;
+    }
+
+    input,textarea{
+      background:#d1dfff;color:rgb(236, 221, 221);
+      border:1px solid #d6dbe3;
+      padding:10px;border-radius:8px;
+      width:100%;font-size:14px;
+    }
+    footer{
+      text-align:center;margin-top:40px;
+      padding:20px 0;color:var(--muted);
+      border-top:1px solid #9292e3;
+      font-size:14px;
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">My Landing Page</div>
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">Resume</a></li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Front page / Hero -->
+    <section class="hero" style="text-align:center;padding:80px 20px;background:linear-gradient(135deg,#73a5f4,#7aa2f0);border-radius:20px">
+        
+        
+        <h1>Welcome to My Website</h1>
+   
+    <button class="btn">Get Started</button>
+
+        <div style="margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#about">About Me</a>
+          <a class="btn" href="#skills">Skills</a>
+          <a class="btn" href="#projects">Projects</a>
+         
+        </div>
+      </section>
+
+    
+
+    
+
+      
+    
+    
+
+    <!-- Resume -->
+    <section id="resume">
+      <h3>Resume</h3>
+      <div class="card">
+        <p style="margin:0 0 12px">Download my resume (PDF):</p>
+        <a href="resume.pdf" class="btn" download>Download Resume</a>
+        <p style="color:var(--muted);margin-top:8px">(Replace <code>resume.pdf</code> with your real resume file in the same folder.)</p>
+      </div>
+    </section>
+
+     
+
+    <footer>
+      <p>© <span id="year"></span> <span id="footName">Deepika</span>. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Small script to let user set their name and show it across the page.
+    const displayName = document.getElementById('displayName');
+    const avatar = document.getElementById('avatar');
+    const footName = document.getElementById('footName');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    // Load name from URL param ?name=Deepika or from localStorage if available
+    function getNameFromUrl() {
+      try{
+        const params = new URLSearchParams(location.search);
+        return params.get('name');
+      }catch(e){return null}
+    }
+
+    function setName(name){
+      if(!name) name = 'Deepika';
+      displayName.textContent = name;
+      footName.textContent = name;
+      avatar.textContent = name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+      localStorage.setItem('pf_name', name);
+    }
+
+    // initialize
+    const initial = getNameFromUrl() || localStorage.getItem('pf_name') || 'Deepika';
+    setName(initial);
+
+    document.getElementById('changeNameBtn').addEventListener('click', ()=>{
+      const n = prompt('Enter your name', localStorage.getItem('pf_name') || '');
+      if(n!==null){ setName(n.trim()); }
+    });
+
+  </script>
+</body>
+</html>
+
+
+    
+
+    
+
+      
+    
+    
+
+    

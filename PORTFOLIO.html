@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Hi, I'm [Deepika]</title>
+  <style>
+    :root{
+      --primary:#664bec;
+      --secondary:#ca7ca7;
+      --text:#101213;
+      --card:#8888ea;
+      --muted:#0c0d0d;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,Segoe UI,Roboto,Arial;
+      background:rgb(239, 237, 238);
+      color:var(--text);
+      line-height:1.5;
+    }
+    header{
+      background:var(--secondary);
+      padding:18px 24px;
+      border-bottom:1px solid #1f2937;
+    }
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      max-width:1100px;margin:auto;
+    }
+    nav .logo{font-weight:700;font-size:20px;color:var(--primary);} 
+    nav ul{list-style:none;display:flex;gap:18px}
+    nav a{text-decoration:none;color:var(--text);font-weight:600;font-size:14px}
+
+    .container{max-width:1100px;margin:auto;padding:32px 20px}
+
+    .hero h1{
+      font-size:36px;font-weight:700;margin-bottom:10px;color:rgb(20, 14, 14);
+    }
+    .hero p{color:var(--muted);font-size:16px;margin-bottom:12px}
+
+    .card{
+      background:var(--secondary);
+      padding:20px;border-radius:12px;
+      border:1px solid #1f2937;
+    }
+
+    section{margin-top:40px}
+    h3{font-size:22px;font-weight:700;margin-bottom:12px;color:rgb(21, 78, 212);}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+    .btn{
+      background:var(--primary);
+      color:rgb(22, 16, 16);text-decoration:none;
+      padding:10px 16px;border-radius:8px;
+      font-weight:600;font-size:14px;display:inline-block;
+    }
+
+    input,textarea{
+      background:#0f172a;color:rgb(17, 14, 14);
+      border:1px solid #374151;
+      padding:10px;border-radius:8px;
+      width:100%;font-size:14px;
+    }
+    footer{
+      text-align:center;margin-top:40px;
+      padding:20px 0;color:var(--muted);
+      border-top:1px solid #1f2937;
+      font-size:14px;
+    }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">MyPortfolio</div>
+        <ul>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">Resume</a></li>
+        
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Front page / Hero -->
+    <section class="hero">
+      <div class="card">
+        <h1>Hi,I am Deepika</h1>
+        
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#skills" style="margin-left:8px">Skills</a>
+        <a class="btn" href="#projects" style="margin-left:8px">Projects</a>
+      </div>
+    </section>
+
+   
+
+      </div>
+
+      <aside>
+        <div class="card" style="text-align:center;padding:24px">
+   
+
+          
+        </div>
+      </aside>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <h3>About</h3>
+      <div class="card">
+        <p>Deepika is an ECE student in her 1st year. I am learning web development and building projects.</p>
+      </div>
+    </section>
+
+    <section id="Skills">
+        <h3>Skills</h3>
+        <div class="card">
+            <p>HTML-Beginner</p><br>
+            <p>CSS - Beginner</p><br>
+            <p>JavaScript-Beginner</p><br>
+            <p>Git-Beginner</p><br>
+            <p>GitHub-Beginner</p>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3>Projects</h3>
+      <div class="grid projects">
+        <div class="card project">
+          <strong>Calculator App</strong>
+          <p class="muted">A responsive calculator built with vanilla JavaScript.</p>
+          <a href="#" class="btn" style="background:#6c43f2;display:inline-block;width:fit-content">View</a>
+        </div>
+        <div class="card project">
+          <strong>Landing Page</strong>
+          <p class="muted">A clean marketing landing page with animations.</p>
+          <a href="#" class="btn" style="background:#6742fb;display:inline-block;width:fit-content">View</a>
+        </div>
+        <div class="card project">
+          <strong>Portfolio Website</strong>
+          <p class="muted">This portfolio (single-file) with contact form and resume link.</p>
+          <a href="#" class="btn" style="background:#5037f0;display:inline-block;width:fit-content">View</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume">
+      <h3>Resume</h3>
+      <div class="card">
+        <p style="margin:0 0 12px">Download my resume (PDF):</p>
+        <a href="resume.pdf" class="btn" download>Download Resume</a>
+        <p style="color:var(--muted);margin-top:8px">(Replace <code>resume.pdf</code> with your real resume file in the same folder.)</p>
+      </div>
+    </section>
+
+    
+
+    <footer>
+      <p>© <span id="year"></span> <span id="footName">Deepika</span>. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Small script to let user set their name and show it across the page.
+    const displayName = document.getElementById('displayName');
+    const avatar = document.getElementById('avatar');
+    const footName = document.getElementById('footName');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    // Load name from URL param ?name=Deepika or from localStorage if available
+    function getNameFromUrl() {
+      try{
+        const params = new URLSearchParams(location.search);
+        return params.get('name');
+      }catch(e){return null}
+    }
+
+    function setName(name){
+      if(!name) name = 'Deepika';
+      displayName.textContent = name;
+      footName.textContent = name;
+      avatar.textContent = name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+      localStorage.setItem('pf_name', name);
+    }
+
+    // initialize
+    const initial = getNameFromUrl() || localStorage.getItem('pf_name') || 'Deepika';
+    setName(initial);
+
+    document.getElementById('changeNameBtn').addEventListener('click', ()=>{
+      const n = prompt('Enter your name', localStorage.getItem('pf_name') || '');
+      if(n!==null){ setName(n.trim()); }
+    });
+
+  </script>
+</body>
+</html>
